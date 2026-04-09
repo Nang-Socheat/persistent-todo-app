@@ -1,0 +1,54 @@
+<h1>My Todos</h1>
+<p>Welcome, {{username}}! <a href="/auth/logout">Logout</a></p>
+
+{{#if error}}
+<p style="color: red;">{{error}}</p>
+{{/if}}
+
+<!-- Add new todo form -->
+<form action="/todos" method="POST" style="margin-bottom: 20px;">
+    <input type="text" name="text" placeholder="Enter a new todo..."
+    required>
+    <button type="submit">Add</button>
+</form>
+
+<!-- Todo list -->
+{{#if todos.length}}
+    <ul style="list-style: none; padding: 0;">
+        {{#each todos}}
+            <li style="padding: 10px; margin: 5px 0; border: 1px
+            solid #ddd; display: flex; justify-content: space-between;
+            align-items: center;">
+                <div>
+                    {{#if this.completed}}
+                        <s>{{this.text}}</s>
+                    {{else}}
+                        {{this.text}}
+                    {{/if}}
+                </div>
+                <div>
+                    <form
+                    action="/todos/{{this._id}}{{this.id}}/update" method="POST"
+                    style="display: inline;">
+                        {{#if this.completed}}
+                            <input type="hidden" name="completed"
+                            value="false">
+                            <button type="submit">Undo</button>
+                        {{else}}
+                            <input type="hidden" name="completed"
+                            value="true">
+                            <button type="submit">Complete</button>
+                        {{/if}}
+                    </form>
+                    <form
+                    action="/todos/{{this._id}}{{this.id}}/delete" method="POST"
+                    style="display: inline;">
+                        <button type="submit">Delete</button>
+                    </form>
+                </div>
+            </li>
+        {{/each}}
+    </ul>
+{{else}}
+    <p>No todos yet. Add one above!</p>
+{{/if}}
