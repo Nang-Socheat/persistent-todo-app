@@ -17,9 +17,12 @@ module.exports = function (db) {
     router.get('/', async (req, res) => {
         try {
             const todos = await db.getTodos(req.session.userId);
+            const completedCount = todos.filter(t => t.completed).length;
             res.render('todos', {
                 todos,
-                username: req.session.username
+                username: req.session.username,
+                totalCount: todos.length,
+                completedCount
             });
         } catch (err) {
             res.render('todos', { todos: [], error: 'Failed to load todos' });

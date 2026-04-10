@@ -1,0 +1,26 @@
+<div class="card">
+    <div class="profile-header">
+        <div class="profile-avatar">{{initial}}</div>
+        <div class="profile-info">
+            <h1>{{username}}</h1>
+            <p>Member</p>
+        </div>
+    </div>
+
+    <div class="profile-stats">
+        <div class="profile-stat-card">
+            <div class="number">{{totalCount}}</div>
+            <div class="label">Total Todos</div>
+        </div>
+        <div class="profile-stat-card">
+            <div class="number">{{completedCount}}</div>
+            <div class="label">Completed</div>
+        </div>
+        <div class="profile-stat-card">
+            <div class="number">{{pendingCount}}</div>
+            <div class="label">Pending</div>
+        </div>
+    </div>
+
+    <a href="/todos" class="btn btn-primary">Go to My Todos</a>
+</div>

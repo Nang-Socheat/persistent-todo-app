@@ -1,8 +1,13 @@
-<h1>Welcome to the Todo App</h1>
-{{#if user}}
-    <p>Hello, {{user}}!</p>
-    <a href="/todos">Go to my Todos</a> | <a href="/auth/logout">Logout</a>
-{{else}}
-    <p>Manage your tasks with ease.</p>
-    <a href="/auth/login">Login</a> | <a href="/auth/register">Register</a>
-{{/if}}
+<div class="hero">
+    <h1>Organize Your Life</h1>
+    <p>A simple, clean todo app to keep track of your tasks.</p>
+    <div class="hero-actions">
+        {{#if user}}
+            <a href="/todos" class="btn btn-primary">Go to My Todos</a>
+            <a href="/profile" class="btn btn-secondary">View Profile</a>
+        {{else}}
+            <a href="/auth/register" class="btn btn-primary">Get Started</a>
+            <a href="/auth/login" class="btn btn-secondary">Login</a>
+        {{/if}}
+    </div>
+</div>

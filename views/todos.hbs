@@ -1,54 +1,52 @@
-<h1>My Todos</h1>
-<p>Welcome, {{username}}! <a href="/auth/logout">Logout</a></p>
+<div class="card">
+    <div class="todo-header">
+        <h1>My Todos</h1>
+        <div class="todo-stats">
+            <div class="stat">
+                <div class="stat-number">{{totalCount}}</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">{{completedCount}}</div>
+                <div class="stat-label">Done</div>
+            </div>
+        </div>
+    </div>
 
-{{#if error}}
-<p style="color: red;">{{error}}</p>
-{{/if}}
+    {{#if error}}
+        <div class="error-msg">{{error}}</div>
+    {{/if}}
 
-<!-- Add new todo form -->
-<form action="/todos" method="POST" style="margin-bottom: 20px;">
-    <input type="text" name="text" placeholder="Enter a new todo..."
-    required>
-    <button type="submit">Add</button>
-</form>
+    <form action="/todos" method="POST" class="todo-input-form">
+        <input type="text" name="text" placeholder="What do you need to do?" required>
+        <button type="submit" class="btn btn-primary">Add</button>
+    </form>
 
-<!-- Todo list -->
-{{#if todos.length}}
-    <ul style="list-style: none; padding: 0;">
-        {{#each todos}}
-            <li style="padding: 10px; margin: 5px 0; border: 1px
-            solid #ddd; display: flex; justify-content: space-between;
-            align-items: center;">
-                <div>
-                    {{#if this.completed}}
-                        <s>{{this.text}}</s>
-                    {{else}}
-                        {{this.text}}
-                    {{/if}}
-                </div>
-                <div>
-                    <form
-                    action="/todos/{{this._id}}{{this.id}}/update" method="POST"
-                    style="display: inline;">
-                        {{#if this.completed}}
-                            <input type="hidden" name="completed"
-                            value="false">
-                            <button type="submit">Undo</button>
-                        {{else}}
-                            <input type="hidden" name="completed"
-                            value="true">
-                            <button type="submit">Complete</button>
-                        {{/if}}
-                    </form>
-                    <form
-                    action="/todos/{{this._id}}{{this.id}}/delete" method="POST"
-                    style="display: inline;">
-                        <button type="submit">Delete</button>
-                    </form>
-                </div>
-            </li>
-        {{/each}}
-    </ul>
-{{else}}
-    <p>No todos yet. Add one above!</p>
-{{/if}}
+    {{#if todos.length}}
+        <ul class="todo-list">
+            {{#each todos}}
+                <li class="todo-item {{#if this.completed}}completed{{/if}}">
+                    <span class="todo-text">{{this.text}}</span>
+                    <div class="todo-actions">
+                        <form action="/todos/{{this._id}}{{this.id}}/update" method="POST">
+                            {{#if this.completed}}
+                                <input type="hidden" name="completed" value="false">
+                                <button type="submit" class="btn btn-secondary btn-sm">Undo</button>
+                            {{else}}
+                                <input type="hidden" name="completed" value="true">
+                                <button type="submit" class="btn btn-success btn-sm">Done</button>
+                            {{/if}}
+                        </form>
+                        <form action="/todos/{{this._id}}{{this.id}}/delete" method="POST">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </div>
+                </li>
+            {{/each}}
+        </ul>
+    {{else}}
+        <div class="empty-state">
+            <p>No todos yet. Add your first task above!</p>
+        </div>
+    {{/if}}
+</div>
